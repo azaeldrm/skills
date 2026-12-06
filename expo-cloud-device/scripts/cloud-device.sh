@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Expo cloud devices (Expo Simulators) with local egress: start, run commands against, check, and stop one.
 #
-#   cloud-device.sh start --platform android|ios --allow HOST:PORT [--allow ...] [--minutes N] [--name NAME]
+#   cloud-device.sh start --platform android|ios --allow HOST:PORT [--allow ...] [--minutes N] [--idle N] [--name NAME]
+#   (--idle: stop after N minutes without agent-device activity; default 5, so a forgotten session doesn't bill)
 #                         [--device NAME] [--build-id ID | --expo-go] [--open-url URL]
 #   cloud-device.sh exec ID -- COMMAND...     e.g. exec ID -- npx --yes agent-device@latest snapshot -i
 #   cloud-device.sh status ID
@@ -57,12 +58,13 @@ stop_session() {
 }
 
 cmd_start() {
-  local platform="" minutes=10 name="Cloud device check" device="" source=() open_url="" allow=()
+  local platform="" minutes=10 idle=5 name="Cloud device check" device="" source=() open_url="" allow=()
   while [ $# -gt 0 ]; do
     case "$1" in
       --platform) platform="$2"; shift 2 ;;
       --allow) allow+=(--egress-allow "$2"); shift 2 ;;
       --minutes) minutes="$2"; shift 2 ;;
+      --idle) idle="$2"; shift 2 ;;
       --name) name="$2"; shift 2 ;;
       --device) device="$2"; shift 2 ;;
       --build-id) source=(--build-id "$2"); shift 2 ;;
@@ -80,7 +82,7 @@ cmd_start() {
   umask 077; mkdir -p "$STATE_ROOT"
   local tmp; tmp=$(mktemp -d "$STATE_ROOT/starting.XXXXXX")
   local args=(simulator:start --platform "$platform" --type agent-device --name "$name" --tag agent
-    --max-duration-minutes "$minutes" --egress local "${allow[@]}" --out-config-type env --non-interactive)
+    --max-duration-minutes "$minutes" --max-idle-time-minutes "$idle" --egress local "${allow[@]}" --out-config-type env --non-interactive)
   [ -n "$device" ] && args+=(--device "$device")
   [ ${#source[@]} -gt 0 ] && args+=("${source[@]}")
   [ -n "$open_url" ] && args+=(--open-url "$open_url")

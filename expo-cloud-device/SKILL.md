@@ -1,6 +1,6 @@
 ---
 name: expo-cloud-device
-description: Start, drive, and stop an Expo cloud device (Expo Simulators, an Android emulator or iOS Simulator on Expo's servers) that reaches this machine's dev servers through local egress. Use when asked to test or verify an app on a cloud device, an iPhone or iPad without a Mac, or Expo Simulators. Not for local emulators or physical devices over adb, and not for starting Metro (use expo-session for that).
+description: Start, drive, and stop an Expo cloud device (Expo Simulators, an Android emulator or iOS Simulator on Expo's servers) that reaches this machine's dev servers through local egress. Use when asked to test or verify an app on a cloud device, an iPhone or iPad without a Mac, or Expo Simulators. Not for local emulators or physical devices over adb, and not for starting Metro.
 ---
 
 # Expo cloud device
@@ -18,7 +18,7 @@ a public tunnel. Every minute is billed to the owner's Expo account.
   `10.0.2.2:PORT`). If Metro or the app uses this machine's Tailscale IP, allow that
   `100.x.y.z:PORT` too; private addresses are refused unless listed. Ports below 1024 can't be
   forwarded.
-- Metro must already be running (expo-session) for a development build to load JavaScript.
+- Metro must already be running (`npx expo start --dev-client`) for a development build to load JavaScript.
 - Have the app ready: an EAS build ID (Android APK, or an iOS simulator build), `--expo-go` for
   projects without custom native code, or nothing for a blank device.
 
@@ -65,6 +65,8 @@ stops the session if anything in `start` fails.
 - Requests to this machine failing while the device works: the egress client dropped. `exec`
   restarts it; `status` shows it.
 - A session ends at its time limit (at most 115 minutes) and can't be extended.
+- A session also stops after `--idle` minutes (default 5) without agent-device activity, so a forgotten one
+  stops billing; pass a larger `--idle` when a check pauses longer between commands.
 
 ## Always
 

@@ -21,14 +21,12 @@ Generate a SPEC.md through interactive conversation. This skill produces **only 
            ▼
   /generate-discovery → captures decisions and learnings
            ▼
-  /finalize-effort    → archives docs, updates CLAUDE.md, creates PR
-           ▼
-  /generate-state     → generates STATE.md for next cycle
+  /finalize-effort    → reconciles KB docs, turns rules into checks, creates PR
            ▼
   Back to spec-effort for the next feature
 ```
 
-**Do not** generate TASKS.md, update CLAUDE.md, or create STATE.md. Those are separate commands in the pipeline.
+**Do not** generate TASKS.md or update CLAUDE.md. Those are separate commands in the pipeline.
 
 ## Process
 
@@ -213,7 +211,7 @@ What was explicitly deferred. Prevents scope creep during implementation.
 - Include SQL CREATE TABLE statements or schema tables
 - Include pseudocode for non-trivial algorithms
 - Note deviations from the project's existing patterns and explain why
-- Cross-reference existing tables/endpoints from STATE.md to show integration points
+- Cross-reference existing tables and endpoints, read from the code, to show integration points
 - If a section isn't applicable, omit it (don't write empty sections)
 - Test scenarios must be behavioral descriptions, never raw test code or framework-specific details
 
@@ -258,7 +256,6 @@ After saving, remind the user: "Run `/plan-tasks` to generate the implementation
 
 - **Don't generate TASKS.md** — that's what `/plan-tasks` is for
 - **Don't update CLAUDE.md** — that's handled by `/finalize-effort`
-- **Don't generate STATE.md** — that's `/generate-state`
 - **Don't skip the conversation** — even detailed briefs have ambiguities
 - **Don't assume tech choices** — ask or research
 - **Don't spec unasked features** — put them in "Future Considerations"

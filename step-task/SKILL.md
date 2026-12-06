@@ -4,7 +4,6 @@ description: Implement the next incomplete step from the active Knowledge Base T
 ---
 
 **Load context first** — if you have not already read these files in this conversation, read them now before doing anything else:
-- `docs/STATE.md` if it exists — current project state, schema, and API surface
 - Active Knowledge Base `SPEC.md` — requirements and acceptance criteria for this effort
 - Active Knowledge Base `TASKS.md` — the full checklist; use this to identify the first incomplete step
 
