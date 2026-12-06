@@ -62,7 +62,8 @@ Review code changes and report bugs, regressions, risky assumptions, and missing
 
 ### 6. Capture accepted fixes in planning docs
 
-- If the user explicitly approves the proposed fixes, append them to `SPEC.md` and `TASKS.md` before making code changes so the work is captured in the repo plan.
+- If the user explicitly approves the proposed fixes, append them to the effort's `SPEC.md` and `TASKS.md` in the Knowledge Base version folder (`Knowledge Base/<project-name>/<version>/`) before making code changes.
+- When a finding is a class of bug that could recur, add a test or lint that catches the class as part of the fix, not a prose rule.
 - Use the same concrete heading in both docs: `Review Follow-Up Addendum — <YYYY-MM-DD> (<review basis>)`.
 - In `SPEC.md`, rewrite each accepted finding as a behavior requirement, constraint, or regression guard. Do not write it as a review transcript or diff summary.
 - In `TASKS.md`, add matching actionable checklist items and verification tasks for each accepted fix, including regression coverage where appropriate.

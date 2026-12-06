@@ -3,7 +3,7 @@ name: tasks-bugs
 description: Perform a thorough bug audit for the code written for the current effort, report findings back to the user, and append any newly confirmed bugs to BUGS.md without duplicating existing entries. Use this after implementation work, bug-fix passes, or whenever the user asks to audit the current effort.
 ---
 
-Read `TASKS.md`, `BUGS.md`, the current git working tree, and the code/tests for the current effort.
+`TASKS.md` and `BUGS.md` live in the Knowledge Base effort folder: `/srv/homelab/docker/syncthing/data/obsidian-vault/Knowledge Base/<project-name>/<version>/` (`<project-name>` is `basename $(git rev-parse --show-toplevel)`; `<version>` is the semantic version in the branch name without a leading `v`, otherwise ask). Read both, the current git working tree, and the code and tests for the current effort.
 
 Scope the review to the current effort:
 - If the user names a specific effort, feature, or step, use that scope.
@@ -24,7 +24,7 @@ Focus findings on:
 
 Findings must be reported back to the user first, ordered by severity, with file references and a short explanation of why each issue is real.
 
-After reporting, update `BUGS.md` in the current working directory.
+After reporting, update the Knowledge Base `BUGS.md` (create it if absent). If the repo still has a root `BUGS.md`, merge it into the KB file and tell the user, but don't delete the repo copy unless they say so. When a confirmed bug belongs to a class that could recur, suggest the test or lint that would catch the class.
 
 `BUGS.md` should end this workflow in checklist format. If it still uses the older heading-based format, normalize the existing entries first:
 - preserve categories, IDs, severity, details, and fixes

@@ -40,14 +40,13 @@ Run a deep interactive research session that produces a `STORY.md` — a compreh
 
 ### Phase 1: Gather Existing Context
 
-Read the project's current state. Look for these files in order:
+Read the project's current state:
 
-1. `docs/STATE.md` or root `STATE.md` — current codebase snapshot
-2. `docs/CORE.md` or `PROJECT_CORE.md` — product vision and core model
-3. `docs/ROADMAP.md` or `ROADMAP.md` — version scope and boundaries
-4. `CLAUDE.md` — project conventions and architecture decisions
+1. `CLAUDE.md`/`AGENTS.md` and `README.md` — what the project is and its standing rules
+2. `Knowledge Base/<project-name>/BACKLOG.md` and earlier version folders — scope, sequence and prior decisions
+3. The code the effort will touch — the source of truth for what exists today
 
-If none exist, ask the user to describe their project and what they have today.
+If none of these exist, ask the user to describe their project and what they have today.
 
 Also locate the project's gitignored workspace for investigation artifacts — commonly `.local/` (check `.gitignore` and any workspace README). Being gitignored, it won't show up in `git ls-files` or most searches, so absence from results is not evidence it doesn't exist.
 

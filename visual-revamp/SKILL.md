@@ -23,8 +23,8 @@ direction and moves to `/explore-effort`.
     over any style the user names in words.
   - If an image didn't come through, or the inputs conflict, say so and ask before
     building.
-- **Product context:** use only the README and the Knowledge Base (CORE.md and the
-  KB folder) to learn what the app is, who uses it, and which screens matter most.
+- **Product context:** use only the README and the project's Knowledge Base
+  folder to learn what the app is, who uses it, and which screens matter most.
   Don't read source code.
 
 ## 1. Read the images and propose a direction
