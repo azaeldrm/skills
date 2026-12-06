@@ -65,6 +65,8 @@ stops the session if anything in `start` fails.
 - Requests to this machine failing while the device works: the egress client dropped. `exec`
   restarts it; `status` shows it.
 - A session ends at its time limit (at most 115 minutes) and can't be extended.
+- A session also stops after `--idle` minutes (default 5) without agent-device activity, so a forgotten one
+  stops billing; pass a larger `--idle` when a check pauses longer between commands.
 
 ## Always
 
